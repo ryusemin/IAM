@@ -111,7 +111,7 @@
     <section class="space-y-6">
       
       <div class="text-center max-w-lg mx-auto space-y-2">
-        <h2 class="text-2xl font-black text-slate-850">류세민의 취향 맞추기 퀴즈</h2>
+        <h2 class="text-2xl font-black text-slate-800">류세민의 취향 맞추기 퀴즈</h2>
         <p class="text-xs text-slate-500 font-bold bg-blue-50 inline-block px-3 py-1 rounded-full border border-blue-100">세민이에 대해 얼마나 알고 계시나요? 3문제를 모두 맞춰보세요!</p>
       </div>
 
@@ -119,13 +119,13 @@
         <!-- 퀴즈 인트로 -->
         <div id="quiz-intro" class="space-y-4 text-center py-6">
           <div class="text-5xl animate-bounce">⚡</div>
-          <h3 class="text-xl font-black text-slate-800">세민이 취향 평가 모의고사</h3>
+          <h3 class="text-xl font-black text-slate-800">세민잘알 테스트</h3>
           <p class="text-xs text-slate-500 font-semibold leading-relaxed max-w-sm mx-auto">
-            경치 구경이나 정적인 감성은 사양한다!<br>
-            몸과 머리로 뛰어노는 세민이의 정답을 찾아보세요.
+            조용한 감상보다는 활동적인 것을 좋아하는<br>
+            세민이의 취향을 직접 맞춰보세요.
           </p>
           <button onclick="startQuiz()" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-black rounded-xl transition-all shadow-md">
-            모의고사 시작하기
+            테스트 시작하기
           </button>
         </div>
 
@@ -140,7 +140,7 @@
             </div>
           </div>
 
-          <h3 id="quiz-question" class="text-sm sm:text-base font-black text-slate-850 min-h-[40px] leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-200"></h3>
+          <h3 id="quiz-question" class="text-sm sm:text-base font-black text-slate-800 min-h-[40px] leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-200"></h3>
 
           <div class="grid grid-cols-1 gap-3" id="quiz-options"></div>
 
@@ -148,14 +148,15 @@
           <div id="quiz-feedback-box" class="hidden p-4 rounded-lg text-xs font-semibold leading-relaxed transition-all border"></div>
 
           <div class="flex justify-end">
-            <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-5 py-2.5 bg-slate-850 hover:bg-slate-900 text-white text-xs font-bold rounded-lg transition-all shadow-sm">다음 문제 &rarr;</button>
+            <!-- bg-slate-850을 bg-slate-800으로 고정하여 마우스를 안 대도 명확하게 보이도록 수정 -->
+            <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg transition-all shadow-sm">다음 문제 &rarr;</button>
           </div>
         </div>
 
         <!-- 결과 화면 -->
         <div id="quiz-result" class="hidden space-y-5 text-center py-4">
           <div class="inline-block p-4 bg-blue-50 rounded-full border border-blue-200 text-4xl mb-1" id="result-emoji">🎮</div>
-          <h3 class="text-xl font-black text-slate-850" id="result-title">결과</h3>
+          <h3 class="text-xl font-black text-slate-800" id="result-title">결과</h3>
           <p class="text-slate-600 text-xs sm:text-sm max-w-sm mx-auto leading-relaxed font-medium" id="result-desc"></p>
 
           <div id="quiz-reward-box" class="p-3 bg-blue-50 rounded-lg border border-blue-200 max-w-xs mx-auto text-xs hidden">
@@ -194,27 +195,27 @@
 
     const QUIZ_QUESTIONS = [
       {
-        question: 'Q1. 류세민이가 친구들과 주말에 놀러 갈 때, 가장 지루해하고 가기 싫어할 장소는 어디일까요?',
+        question: 'Q1. 류세민이가 친구들과 주말에 놀러 갈 때, 가장 심심해하고 가기 싫어할 장소는 어디일까요?',
         options: [
-          { text: '조용하고 한적하게 마음을 비우는 숲속 풍경/경치 감상 캠핑', isCorrect: true, explanation: '정답입니다! 세민이는 가만히 감상에 젖어 경치를 즐기는 정적인 코스는 영 취향이 아닙니다.' },
-          { text: '시원한 물을 가득 맞으며 도파민 터지는 가평 빠지 투어', isCorrect: false, explanation: '오답입니다! 가평 빠지나 물놀이는 세민이가 온몸을 던져 즐기는 최애 아웃도어 코스입니다.' },
-          { text: '친구들과 머리를 맞대고 퍼즐을 푸는 짜릿한 실내 방탈출 카페', isCorrect: false, explanation: '오답입니다! 방탈출은 세민이가 친구들과 협동하며 퀴즈를 풀기 위해 즐겨 찾는 실내 게임입니다.' }
+          { text: '조용하고 한적하게 마음을 비우는 숲속 풍경/경치 감상 캠핑', isCorrect: true, explanation: '정답입니다! 세민이는 가만히 감상에 젖어 경치를 즐기는 정적인 코스는 취향이 아닙니다.' },
+          { text: '시원한 물을 가득 맞으며 즐기는 가평 빠지 투어', isCorrect: false, explanation: '오답입니다! 가평 빠지나 물놀이는 세민이가 좋아하는 아웃도어 활동입니다.' },
+          { text: '친구들과 머리를 맞대고 퍼즐을 푸는 실내 방탈출 카페', isCorrect: false, explanation: '오답입니다! 방탈출은 세민이가 친구들과 함께 문제 풀기를 즐기는 실내 게임입니다.' }
         ]
       },
       {
-        question: 'Q2. 류세민이가 지치지 않는 튼튼한 피지컬을 증명하기 위해 실제로 끝까지 달성해 낸 기록은?',
+        question: 'Q2. 류세민이 꾸준히 헬스와 러닝을 하며 달성한 가장 긴 거리 기록은 무엇일까요?',
         options: [
-          { text: '러닝머신 5분 가볍게 걷고 30분 동안 사우나 버티기', isCorrect: false, explanation: '오답입니다! 세민이는 땀을 끝까지 쏟아내는 실전파입니다.' },
-          { text: '지치지 않는 끈기와 체력으로 무사히 달성한 하프마라톤(21.0975km) 완주', isCorrect: true, explanation: '정답입니다! 평소 헬스와 꾸준한 야외 러닝을 통해 단단히 기초 체력을 다지고 하프마라톤 완주에 성공했습니다.' },
-          { text: '가장 아끼는 수제 보드게임 한 판도 질리지 않고 끝까지 플레이', isCorrect: false, explanation: '오답입니다! 체력을 채우고 몸을 건강하게 만드는 러닝 목표의 한계 완주는 하프마라톤입니다.' }
+          { text: '러닝머신 5분 가볍게 걷고 30분 동안 사우나 버티기', isCorrect: false, explanation: '오답입니다! 세민이는 실전 체력을 중요하게 생각합니다.' },
+          { text: '꾸준한 연습과 체력으로 완주에 성공한 하프마라톤(21.0975km) 완주', isCorrect: true, explanation: '정답입니다! 평소 헬스와 꾸준한 야외 러닝을 통해 체력을 다지고 하프마라톤 완주에 성공했습니다.' },
+          { text: '가장 아끼는 수제 보드게임 한 판도 질리지 않고 끝까지 플레이', isCorrect: false, explanation: '오답입니다! 하프마라톤 마킹 기록이 세민이의 러닝 최고 기록입니다.' }
         ]
       },
       {
-        question: 'Q3. 류세민이 친구들과 좁은 방 안에서 단서들을 수집하며 가장 큰 쾌감과 몰입을 느끼는 실내 여가는?',
+        question: 'Q3. 류세민이 친구들과 함께 머리를 쓰며 탈출하는 것을 좋아하는 실내 활동은 무엇일까요?',
         options: [
-          { text: '친구들과 협동하며 시간 내에 난제를 해결해내는 실내 보드게임 & 방탈출', isCorrect: true, explanation: '정답입니다! 룰에 의한 심리전이나 방을 탈출하는 순간의 깔끔한 퍼즐 성취감을 아주 선호합니다.' },
-          { text: '조용한 서점에서 서로가 선정한 인문학 책과 에세이 구절 토론회', isCorrect: false, explanation: '오답입니다! 세민이에게 이런 차분하고 낭만 가득한 정적 텍스트 토론은 거리가 다소 멉니다.' },
-          { text: '향긋한 허브 차를 마시며 하루 동안 클래식 조용한 음악 명상', isCorrect: false, explanation: '오답입니다! 명상과 다도보다는 머리를 쓰고 소리 치며 소통하는 놀이를 좋아합니다.' }
+          { text: '친구들과 협동하며 시간 내에 난제를 해결해내는 실내 보드게임 & 방탈출', isCorrect: true, explanation: '정답입니다! 게임의 룰에 따른 두뇌 싸움이나 방을 탈출할 때의 성취감을 매우 좋아합니다.' },
+          { text: '조용한 서점에서 서로가 선정한 인문학 책과 에세이 구절 토론회', isCorrect: false, explanation: '오답입니다! 정적이고 긴 텍스트 토론은 세민이의 취향과는 다소 거리가 롑니다.' },
+          { text: '향긋한 차를 마시며 하루 동안 클래식 조용한 음악 명상', isCorrect: false, explanation: '오답입니다! 명상과 다도보다는 머리를 쓰고 소리 내며 소통하는 놀이를 더 선호합니다.' }
         ]
       }
     ];
@@ -349,8 +350,8 @@
 
       if (quizScore === 3) {
         resultEmoji.innerText = '⚡';
-        resultTitle.innerText = `세민잘알 지수: 100% 소울메이트! (3/3 만점)`;
-        resultDesc.innerText = '엄청나시네요! 경치 구경은 싫어하고 헬스, 러닝 마라톤 완주, 실내외에서 확실하게 몸 움직이며 노는 세민이의 도파민 성향을 완벽하게 이해하고 계십니다. 바로 세민이와 함께 놀러 갈 짝꿍으로 임명합니다!';
+        resultTitle.innerText = `세민잘알 지수: 100% (3/3 만점)`;
+        resultDesc.innerText = '세민이의 취향을 정확히 맞추셨습니다! 소개 페이지를 꼼꼼히 읽으셨군요. 세민이와 함께 놀러 가기 딱 좋은 짝꿍입니다.';
         rewardBox.classList.remove('hidden');
 
         if (!state.hasQuizDone) {
@@ -359,8 +360,8 @@
         }
       } else {
         resultEmoji.innerText = '🏃‍♂️';
-        resultTitle.innerText = `세민잘알 지수: 아쉬운 도파민 탐색자 (${quizScore}/3 정답)`;
-        resultDesc.innerText = `세민이의 취향을 어렴풋이 맞췄지만 아직 아쉽습니다! 세민이가 하프마라톤을 완주했고, 자연 감상보다는 방탈출이나 빠지처럼 확실하게 온몸으로 움직이는 걸 좋아한다는 점을 다시 상기해 보세요!`;
+        resultTitle.innerText = `세민잘알 지수: 아쉬움 (${quizScore}/3 정답)`;
+        resultDesc.innerText = `아쉽게도 만점을 받지 못했습니다. 세민이는 정적인 것보다 몸과 머리를 쓰며 노는 활동을 좋아한다는 점을 기억하고 다시 도전해 보세요!`;
         rewardBox.classList.add('hidden');
       }
     }
