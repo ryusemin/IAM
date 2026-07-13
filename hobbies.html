@@ -16,14 +16,14 @@
     }
     .glass-card {
       background: #ffffff;
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 10px 30px -10px rgba(148, 163, 184, 0.2), 0 1px 3px rgba(148, 163, 184, 0.05);
+      border: 1.5px solid #cbd5e1; /* 테두리를 조금 더 두껍고 명확하게 수정 */
+      box-shadow: 0 10px 25px -5px rgba(148, 163, 184, 0.3), 0 8px 10px -6px rgba(148, 163, 184, 0.15); /* 입체감 그림자 강화 */
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .glass-card:hover {
       transform: translateY(-4px);
       border-color: #3b82f6;
-      box-shadow: 0 20px 35px -10px rgba(59, 130, 246, 0.15), 0 1px 5px rgba(59, 130, 246, 0.05);
+      box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.18), 0 10px 10px -5px rgba(59, 130, 246, 0.08);
     }
     .aurora-sphere {
       position: fixed;
@@ -116,9 +116,9 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-        <!-- 헬스 & 러닝 -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-200 hover:border-blue-400 transition-all flex flex-col justify-between cursor-pointer group bg-white" onclick="openHobbyModal('fitness')">
-          <div class="h-32 bg-slate-50 relative flex items-center justify-center border-b border-slate-200/80">
+        <!-- 헬스 & 러닝 (border-slate-300으로 경계선 명확히 구분) -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-slate-300 hover:border-blue-400 transition-all flex flex-col justify-between cursor-pointer group bg-white" onclick="openHobbyModal('fitness')">
+          <div class="h-32 bg-slate-100 relative flex items-center justify-center border-b border-slate-250">
             <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🏃‍♂️</span>
           </div>
           <div class="p-5 space-y-2">
@@ -131,9 +131,9 @@
           </div>
         </div>
 
-        <!-- 보드게임 & 방탈출 -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-200 hover:border-indigo-500 transition-all flex flex-col justify-between cursor-pointer group bg-white" onclick="openHobbyModal('indoor')">
-          <div class="h-32 bg-slate-50 relative flex items-center justify-center border-b border-slate-200/80">
+        <!-- 보드게임 & 방탈출 (border-slate-300으로 경계선 명확히 구분) -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-slate-300 hover:border-indigo-500 transition-all flex flex-col justify-between cursor-pointer group bg-white" onclick="openHobbyModal('indoor')">
+          <div class="h-32 bg-slate-100 relative flex items-center justify-center border-b border-slate-250">
             <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🧩</span>
           </div>
           <div class="p-5 space-y-2">
@@ -146,14 +146,14 @@
           </div>
         </div>
 
-        <!-- 액티비티 투어 -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-200 hover:border-cyan-500 transition-all flex flex-col justify-between cursor-pointer group bg-white" onclick="openHobbyModal('activity')">
-          <div class="h-32 bg-slate-50 relative flex items-center justify-center border-b border-slate-200/80">
+        <!-- 액티비티 투어 (border-slate-300으로 경계선 명확히 구분) -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-slate-300 hover:border-cyan-500 transition-all flex flex-col justify-between cursor-pointer group bg-white" onclick="openHobbyModal('activity')">
+          <div class="h-32 bg-slate-100 relative flex items-center justify-center border-b border-slate-250">
             <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🎢</span>
           </div>
           <div class="p-5 space-y-2">
             <h3 class="text-lg font-black text-slate-800 group-hover:text-cyan-600 transition-colors">활동적인 액티비티</h3>
-            <p class="text-xs text-slate-600 font-medium">빠지, 워터파크, 역동적인 어트랙션 탑승 등 지루할 틈 없이 야외에서 에너지를 쏟아내는 여가를 선호합니다.</p>
+            <p class="text-xs text-slate-600 font-medium">가평 빠지, 수영장, 역동적인 어트랙션 탑승 등 지루할 틈 없이 야외에서 에너지를 쏟아내는 여가를 선호합니다.</p>
             <div class="flex items-center justify-between text-[11px] text-cyan-600 font-extrabold pt-3 border-t border-slate-200/60">
               <span>기록: 야외 활동형</span>
               <span>자세히 보기 &rarr;</span>
@@ -228,7 +228,7 @@
       activity: {
         category: 'OUTDOOR ACTIVE',
         title: '활동적인 액티비티',
-        body: '시원한 물을 맞으며 보트에 매달리는 빠지, 활동성이 보장되는 워터파크, 그리고 도파민을 채워주는 기막힌 놀이기구가 있는 놀이공원에 찾아가는 것은 가볍게 스트레스를 푸는 최고의 방법입니다.',
+        body: '시원한 물을 맞으며 보트에 매달리는 가평 빠지, 활동성이 보장되는 대형 수영장, 그리고 도파민을 채워주는 기막힌 놀이기구가 있는 놀이공원에 찾아가는 것은 가볍게 스트레스를 푸는 최고의 방법입니다.',
         tip: '가만히 가만히 경치 구경하는 것보다는, 마음이 통하는 친구들과 함께 몸으로 시원하게 부딪치며 노는 판을 즐깁니다.'
       }
     };
