@@ -75,7 +75,7 @@
           <a href="quiz.html" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all">세민잘알 퀴즈</a>
           <a href="achievements.html" class="px-4 py-2 rounded-xl text-sm font-bold text-blue-600 bg-blue-50/80 border border-blue-100 transition-all flex items-center gap-1.5">
             수집 배지
-            <span id="badge-count-tag" class="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full font-black">0</span>
+            <span id="badge-count-tag" class="bg-blue-600 text-white text-[11px] px-2.5 py-0.5 rounded-full font-black">0</span>
           </a>
         </nav>
 
@@ -96,11 +96,11 @@
     </div>
 
     <!-- 모바일 메뉴 -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-md">
-      <a href="index.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50">소개</a>
-      <a href="hobbies.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50">취미 & 활동</a>
-      <a href="quiz.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50">세민잘알 퀴즈</a>
-      <a href="achievements.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-blue-600 bg-blue-50">수집 배지</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-md text-sm">
+      <a href="index.html" class="block w-full text-left px-4 py-2.5 rounded-lg font-bold text-slate-700 hover:bg-slate-50">소개</a>
+      <a href="hobbies.html" class="block w-full text-left px-4 py-2.5 rounded-lg font-bold text-slate-700 hover:bg-slate-50">취미 & 활동</a>
+      <a href="quiz.html" class="block w-full text-left px-4 py-2.5 rounded-lg font-bold text-slate-700 hover:bg-slate-50">세민잘알 퀴즈</a>
+      <a href="achievements.html" class="block w-full text-left px-4 py-2.5 rounded-lg font-bold text-blue-600 bg-blue-50">수집 배지</a>
     </div>
   </header>
 
@@ -109,56 +109,45 @@
       
       <div class="text-center max-w-lg mx-auto space-y-2">
         <h2 class="text-2xl font-black text-slate-850">세민이의 공간에서 모은 배지 목록</h2>
-        <p class="text-xs text-slate-500 font-bold bg-blue-50 inline-block px-3 py-1 rounded-full border border-blue-100">간단한 퀴즈와 탐험을 통해 배지를 전부 모아 도파민을 100% 가득 채워보세요!</p>
+        <p class="text-sm text-slate-600 font-bold bg-blue-50 inline-block px-4 py-1.5 rounded-full border border-blue-100">간단한 퀴즈와 탐험을 통해 배지를 전부 모아 도파민을 100% 가득 채워보세요!</p>
       </div>
 
       <!-- 배지 리스트 -->
       <div class="max-w-3xl mx-auto space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="badge-container">
           <!-- 배지 1: 첫 인사 -->
-          <div id="badge-first" class="glass-card p-4 rounded-xl border border-slate-200 opacity-50 transition-all flex items-center gap-3 bg-white">
-            <div class="w-12 h-12 rounded-lg bg-slate-50 flex items-center justify-center text-2xl shrink-0 border border-slate-200 badge-icon">🚪</div>
-            <div class="space-y-0.5">
-              <h4 class="text-sm font-black text-slate-700 badge-title">첫 인사</h4>
-              <p class="text-[10px] text-slate-500 font-medium">세민이의 소개 페이지를 방문했습니다.</p>
-              <span class="inline-block text-[9px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-bold mt-1 badge-status border border-slate-200">잠김</span>
+          <div id="badge-first" class="glass-card p-5 rounded-xl border border-slate-200 opacity-50 transition-all flex items-center gap-4 bg-white">
+            <div class="w-14 h-14 rounded-lg bg-slate-50 flex items-center justify-center text-3xl shrink-0 border border-slate-200 badge-icon">🚪</div>
+            <div class="space-y-1">
+              <h4 class="text-base font-black text-slate-800 badge-title">첫 인사</h4>
+              <p class="text-xs text-slate-650 font-semibold leading-relaxed">세민이의 소개 페이지를 방문했습니다.</p>
+              <span class="inline-block text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold mt-1.5 badge-status border border-slate-200">잠김</span>
             </div>
           </div>
 
           <!-- 배지 2: 취미 구경 -->
-          <div id="badge-curator" class="glass-card p-4 rounded-xl border border-slate-200 opacity-50 transition-all flex items-center gap-3 bg-white">
-            <div class="w-12 h-12 rounded-lg bg-slate-50 flex items-center justify-center text-2xl shrink-0 border border-slate-200 badge-icon">🔍</div>
-            <div class="space-y-0.5">
-              <h4 class="text-sm font-black text-slate-700 badge-title">취미 구경</h4>
-              <p class="text-[10px] text-slate-500 font-medium">세민이의 취미 카드 스펙들을 자세히 들여다보았습니다.</p>
-              <span class="inline-block text-[9px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-bold mt-1 badge-status border border-slate-200">잠김</span>
+          <div id="badge-curator" class="glass-card p-5 rounded-xl border border-slate-200 opacity-50 transition-all flex items-center gap-4 bg-white">
+            <div class="w-14 h-14 rounded-lg bg-slate-50 flex items-center justify-center text-3xl shrink-0 border border-slate-200 badge-icon">🔍</div>
+            <div class="space-y-1">
+              <h4 class="text-base font-black text-slate-800 badge-title">취미 구경</h4>
+              <p class="text-xs text-slate-650 font-semibold leading-relaxed">세민이의 취미 카드 스펙들을 자세히 들여다보았습니다.</p>
+              <span class="inline-block text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold mt-1.5 badge-status border border-slate-200">잠김</span>
             </div>
           </div>
 
           <!-- 배지 3: 성향 파악 -->
-          <div id="badge-quiz-conq" class="glass-card p-4 rounded-xl border border-slate-200 opacity-50 transition-all flex items-center gap-3 bg-white">
-            <div class="w-12 h-12 rounded-lg bg-slate-50 flex items-center justify-center text-2xl shrink-0 border border-slate-200 badge-icon">🏆</div>
-            <div class="space-y-0.5">
-              <h4 class="text-sm font-black text-slate-700 badge-title">성향 파악</h4>
-              <p class="text-[10px] text-slate-500 font-medium">노는 성향 모의고사 3문제를 완벽히 맞췄습니다.</p>
-              <span class="inline-block text-[9px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-bold mt-1 badge-status border border-slate-200">잠김</span>
+          <div id="badge-quiz-conq" class="glass-card p-5 rounded-xl border border-slate-200 opacity-50 transition-all flex items-center gap-4 bg-white">
+            <div class="w-14 h-14 rounded-lg bg-slate-50 flex items-center justify-center text-3xl shrink-0 border border-slate-200 badge-icon">🏆</div>
+            <div class="space-y-1">
+              <h4 class="text-base font-black text-slate-800 badge-title">성향 파악</h4>
+              <p class="text-xs text-slate-650 font-semibold leading-relaxed">노는 성향 모의고사 3문제를 완벽히 맞췄습니다.</p>
+              <span class="inline-block text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold mt-1.5 badge-status border border-slate-200">잠김</span>
             </div>
           </div>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- 푸터 -->
-  <footer class="bg-white border-t border-slate-200 py-6 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <span class="font-extrabold text-slate-600 text-xs">류세민의 아카이브</span>
-        <span class="text-slate-300">|</span>
-        <span class="text-[10px] text-slate-400 font-medium">&copy; 2026 Ryu Se-min. All Rights Reserved.</span>
-      </div>
-    </div>
-  </footer>
 
   <script>
     const state = {
@@ -194,7 +183,7 @@
           
           const statusTag = badgeEl.querySelector('.badge-status');
           if (statusTag) {
-            statusTag.className = "inline-block text-[9px] px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-black mt-1 badge-status border border-blue-200";
+            statusTag.className = "inline-block text-xs px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 font-black mt-1.5 badge-status border border-blue-200";
             statusTag.innerText = "수집 됨";
           }
           

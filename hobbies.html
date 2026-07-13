@@ -75,7 +75,7 @@
           <a href="quiz.html" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all">세민잘알 퀴즈</a>
           <a href="achievements.html" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all flex items-center gap-1.5">
             수집 배지
-            <span id="badge-count-tag" class="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full font-black">0</span>
+            <span id="badge-count-tag" class="bg-blue-600 text-white text-[11px] px-2.5 py-0.5 rounded-full font-black">0</span>
           </a>
         </nav>
 
@@ -96,13 +96,13 @@
     </div>
 
     <!-- 모바일 메뉴 -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-md">
-      <a href="index.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50">소개</a>
-      <a href="hobbies.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-blue-600 bg-blue-50">취미 & 활동</a>
-      <a href="quiz.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50">세민잘알 퀴즈</a>
-      <a href="achievements.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50 flex items-center justify-between">
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-md text-sm">
+      <a href="index.html" class="block w-full text-left px-4 py-2.5 rounded-lg font-bold text-slate-700 hover:bg-slate-50">소개</a>
+      <a href="hobbies.html" class="block w-full text-left px-4 py-2.5 rounded-lg font-bold text-blue-600 bg-blue-50">취미 & 활동</a>
+      <a href="quiz.html" class="block w-full text-left px-4 py-2.5 rounded-lg font-bold text-slate-700 hover:bg-slate-50">세민잘알 퀴즈</a>
+      <a href="achievements.html" class="block w-full text-left px-4 py-2.5 rounded-lg font-bold text-slate-700 hover:bg-slate-50 flex items-center justify-between">
         <span>수집 배지</span>
-        <span id="mobile-badge-count" class="bg-blue-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+        <span id="mobile-badge-count" class="bg-blue-500 text-white text-[11px] px-2.5 py-0.5 rounded-full font-bold">0</span>
       </a>
     </div>
   </header>
@@ -111,50 +111,50 @@
     <section class="space-y-6">
       
       <div class="text-center max-w-lg mx-auto space-y-2">
-        <h2 class="text-2xl font-black text-slate-800">류세민이 평소 즐기는 취미 3가지</h2>
-        <p class="text-xs text-slate-500 font-bold bg-blue-50 inline-block px-3 py-1 rounded-full border border-blue-100">각 카드를 클릭하여 세부 이야기를 구경해 보세요.</p>
+        <h2 class="text-2xl font-black text-slate-850">류세민이 평소 즐기는 취미 3가지</h2>
+        <p class="text-sm text-slate-600 font-bold bg-blue-50 inline-block px-4 py-1.5 rounded-full border border-blue-100">각 카드를 클릭하여 세부 이야기를 구경해 보세요.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-        <!-- 헬스 & 러닝 (border-slate-300으로 경계선 명확히 구분) -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-300 hover:border-blue-400 transition-all flex flex-col justify-between cursor-pointer group bg-white" onclick="openHobbyModal('fitness')">
+        <!-- 헬스 & 러닝 -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-slate-300 hover:border-blue-400 transition-all flex flex-col justify-between cursor-pointer group bg-white shadow-md" onclick="openHobbyModal('fitness')">
           <div class="h-32 bg-slate-100 relative flex items-center justify-center border-b border-slate-250">
             <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🏃‍♂️</span>
           </div>
           <div class="p-5 space-y-2">
             <h3 class="text-lg font-black text-slate-800 group-hover:text-blue-600 transition-colors">헬스 & 러닝</h3>
-            <p class="text-xs text-slate-600 font-medium">체력을 기르고 몸을 관리하는 습관을 지키고 있습니다. 꾸준히 달린 끝에 하프마라톤까지 완주한 기록이 있습니다.</p>
-            <div class="flex items-center justify-between text-[11px] text-blue-600 font-extrabold pt-3 border-t border-slate-200/60">
+            <p class="text-sm text-slate-650 leading-relaxed font-semibold">체력을 기르고 몸을 관리하는 습관을 지키고 있습니다. 꾸준히 달린 끝에 하프마라톤까지 완주한 기록이 있습니다.</p>
+            <div class="flex items-center justify-between text-xs sm:text-sm text-blue-600 font-extrabold pt-3 border-t border-slate-200/60">
               <span>기록: 하프마라톤 완주자</span>
               <span>자세히 보기 &rarr;</span>
             </div>
           </div>
         </div>
 
-        <!-- 보드게임 & 방탈출 (border-slate-300으로 경계선 명확히 구분) -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-300 hover:border-indigo-500 transition-all flex flex-col justify-between cursor-pointer group bg-white" onclick="openHobbyModal('indoor')">
+        <!-- 보드게임 & 방탈출 -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-slate-300 hover:border-indigo-500 transition-all flex flex-col justify-between cursor-pointer group bg-white shadow-md" onclick="openHobbyModal('indoor')">
           <div class="h-32 bg-slate-100 relative flex items-center justify-center border-b border-slate-250">
             <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🧩</span>
           </div>
           <div class="p-5 space-y-2">
             <h3 class="text-lg font-black text-slate-800 group-hover:text-indigo-600 transition-colors">보드게임 & 방탈출</h3>
-            <p class="text-xs text-slate-600 font-medium">친구들과 협동하여 수수께끼를 해결하거나 추리해 나가는 보드게임 및 방탈출에서 오는 성취감을 좋아합니다.</p>
-            <div class="flex items-center justify-between text-[11px] text-indigo-600 font-extrabold pt-3 border-t border-slate-200/60">
+            <p class="text-sm text-slate-650 leading-relaxed font-semibold">친구들과 협동하여 수수께끼를 해결하거나 추리해 나가는 보드게임 및 방탈출에서 오는 성취감을 좋아합니다.</p>
+            <div class="flex items-center justify-between text-xs sm:text-sm text-indigo-600 font-extrabold pt-3 border-t border-slate-200/60">
               <span>기록: 협동 플레이어</span>
               <span>자세히 보기 &rarr;</span>
             </div>
           </div>
         </div>
 
-        <!-- 액티비티 투어 (border-slate-300으로 경계선 명확히 구분) -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-300 hover:border-cyan-500 transition-all flex flex-col justify-between cursor-pointer group bg-white" onclick="openHobbyModal('activity')">
+        <!-- 액티비티 투어 -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-slate-300 hover:border-cyan-500 transition-all flex flex-col justify-between cursor-pointer group bg-white shadow-md" onclick="openHobbyModal('activity')">
           <div class="h-32 bg-slate-100 relative flex items-center justify-center border-b border-slate-250">
             <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🎢</span>
           </div>
           <div class="p-5 space-y-2">
             <h3 class="text-lg font-black text-slate-800 group-hover:text-cyan-600 transition-colors">활동적인 액티비티</h3>
-            <p class="text-xs text-slate-600 font-medium">가평 빠지, 수영장, 역동적인 어트랙션 탑승 등 지루할 틈 없이 야외에서 에너지를 쏟아내는 여가를 선호합니다.</p>
-            <div class="flex items-center justify-between text-[11px] text-cyan-600 font-extrabold pt-3 border-t border-slate-200/60">
+            <p class="text-sm text-slate-650 leading-relaxed font-semibold">가평 빠지, 수영장, 역동적인 어트랙션 탑승 등 지루할 틈 없이 야외에서 에너지를 쏟아내는 여가를 선호합니다.</p>
+            <div class="flex items-center justify-between text-xs sm:text-sm text-cyan-600 font-extrabold pt-3 border-t border-slate-200/60">
               <span>기록: 야외 활동형</span>
               <span>자세히 보기 &rarr;</span>
             </div>
@@ -168,31 +168,31 @@
   <div id="hobby-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden p-4">
     <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeHobbyModal()"></div>
     <div class="bg-white max-w-lg w-full rounded-2xl border border-slate-300 overflow-hidden relative z-10 transform scale-95 opacity-0 transition-all duration-300 shadow-2xl" id="modal-content">
-      <button onclick="closeHobbyModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors z-20 bg-slate-100 p-1 rounded-full">
+      <button onclick="closeHobbyModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors z-20 bg-slate-100 p-1.5 rounded-full">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
 
       <div class="h-32 bg-gradient-to-r from-blue-600 to-indigo-500 p-6 flex items-end relative overflow-hidden" id="modal-header-bg">
         <div class="z-10 space-y-1">
-          <span class="bg-white/20 text-white text-[9px] font-black tracking-widest px-2.5 py-1 rounded-full border border-white/20 uppercase" id="modal-category">Activity</span>
-          <h2 class="text-xl font-black text-white" id="modal-title">상세 정보</h2>
+          <span class="bg-white/20 text-white text-[11px] font-black tracking-widest px-3 py-1 rounded-full border border-white/20 uppercase" id="modal-category">Activity</span>
+          <h2 class="text-2xl font-black text-white" id="modal-title">상세 정보</h2>
         </div>
       </div>
 
       <div class="p-6 space-y-4">
-        <p class="text-slate-700 text-xs sm:text-sm leading-relaxed font-semibold" id="modal-body-text">본문</p>
+        <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-semibold" id="modal-body-text">본문</p>
         <div class="bg-blue-50/50 border border-blue-100 rounded-xl p-4 shadow-inner">
-          <span class="text-[10px] text-blue-700 font-extrabold flex items-center gap-1">💡 류세민의 실전 노하우 코멘트</span>
-          <p class="text-[11px] text-slate-600 font-medium leading-relaxed mt-1" id="modal-tip-text">팁</p>
+          <span class="text-xs text-blue-700 font-extrabold flex items-center gap-1">💡 류세민의 실전 노하우 코멘트</span>
+          <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed mt-1.5" id="modal-tip-text">팁</p>
         </div>
         <div class="flex justify-end pt-3 border-t border-slate-200">
-          <button onclick="closeHobbyModal()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition-all shadow-md">닫기</button>
+          <button onclick="closeHobbyModal()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-sm font-bold transition-all shadow-md">닫기</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none max-w-xs w-full"></div>
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none max-w-xs w-full text-sm"></div>
 
   <!-- 푸터 -->
   <footer class="bg-white border-t border-slate-200 py-6 mt-10">
