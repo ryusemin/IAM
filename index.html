@@ -1,11 +1,308 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <meta name="color-scheme" content="light only">
+  <title>류세민 아카이브 - 소개</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, :root { color-scheme: only light !important; }
+    body {
+      font-family: 'Noto Sans KR', 'Poppins', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 30px -10px rgba(148, 163, 184, 0.2), 0 1px 3px rgba(148, 163, 184, 0.05);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: #3b82f6;
+      box-shadow: 0 20px 35px -10px rgba(59, 130, 246, 0.15), 0 1px 5px rgba(59, 130, 246, 0.05);
+    }
+    .aurora-sphere {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: -1;
+      opacity: 0.4;
+      pointer-events: none;
+      animation: float 14s infinite ease-in-out alternate;
+    }
+    @keyframes float {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.15); }
+    }
+    .dopamine-gradient {
+      background: linear-gradient(90deg, #2563eb 0%, #3b82f6 50%, #06b6d4 100%);
+      background-size: 200% 100%;
+      animation: gradient-shift 4s linear infinite;
+    }
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+  </style>
 </head>
-<body>
-  Hello World
+<body class="overflow-x-hidden min-h-screen flex flex-col justify-between relative">
+
+  <div class="aurora-sphere w-[500px] h-[500px] bg-sky-200/80 top-[5%] left-[-15%]" style="animation-delay: 0s;"></div>
+  <div class="aurora-sphere w-[450px] h-[450px] bg-indigo-200/60 top-[40%] right-[-10%]" style="animation-delay: 3s;"></div>
+
+  <!-- 1. 네비게이션 바 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-300 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <a href="index.html" class="flex items-center gap-2.5 cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 flex items-center justify-center shadow-md shadow-blue-500/10 hover:scale-105 transition-transform">
+            <span class="text-white text-lg font-bold">⚡</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-black text-base tracking-tight text-slate-800 leading-none">류세민의 공간</span>
+            <span class="text-[9px] text-blue-600 font-extrabold tracking-widest mt-0.5">RYU SE-MIN ARCHIVE</span>
+          </div>
+        </a>
+
+        <!-- 링크 수정: navigateTo 대신 실제 다른 html 파일로 이동 -->
+        <nav class="hidden md:flex space-x-1">
+          <a href="index.html" class="px-4 py-2 rounded-xl text-sm font-bold text-blue-600 bg-blue-50/80 border border-blue-100 transition-all">소개</a>
+          <a href="hobbies.html" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all">취미 & 활동</a>
+          <a href="quiz.html" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all">세민잘알 퀴즈</a>
+          <a href="achievements.html" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all flex items-center gap-1.5">
+            수집 배지
+            <span id="badge-count-tag" class="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full font-black">0</span>
+          </a>
+        </nav>
+
+        <!-- 게이미피케이션 대시보드 -->
+        <div class="flex items-center gap-4">
+          <div class="bg-slate-50 px-3.5 py-1.5 rounded-xl flex items-center gap-2.5 text-xs border border-slate-200 shadow-inner">
+            <span class="text-slate-600 font-extrabold">도파민 게이지</span>
+            <div class="w-16 sm:w-24 bg-slate-200 h-2.5 rounded-full overflow-hidden p-[1px] border border-slate-300/40">
+              <div id="quick-xp-bar" class="dopamine-gradient h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span class="text-slate-800 font-black"><span id="quick-xp">0</span>%</span>
+          </div>
+          
+          <button onclick="toggleMobileMenu()" class="md:hidden text-slate-600 hover:text-slate-900 p-1">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-md">
+      <a href="index.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-blue-600 bg-blue-50">소개</a>
+      <a href="hobbies.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50">취미 & 활동</a>
+      <a href="quiz.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50">세민잘알 퀴즈</a>
+      <a href="achievements.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50 flex items-center justify-between">
+        <span>수집 배지</span>
+        <span id="mobile-badge-count" class="bg-blue-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full z-10">
+    <section class="space-y-8">
+      
+      <div class="glass-card rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8 border-l-4 border-l-blue-600">
+        <div class="space-y-5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-xs font-bold text-blue-700 border border-blue-200 shadow-sm">
+            ⚡ 00년생 컴퓨터공학과, 온몸으로 부딪쳐서 노는 걸 좋아하는 류세민의 공간
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-snug text-slate-850">
+            풍경보단 확실하게 노는 거지.<br>
+            <span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">류세민의 도파민 충전소</span>
+          </h1>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-4 font-medium">
+            조용히 경치 구경하면서 감성에 젖는 건 제 취향이 아닙니다.<br>
+            대신 친구들이랑 보드게임이랑 방탈출로 머리 싸매고 탈출하고, 빠지나 수영장, 놀이공원 같은 활동적인 곳에서 물 맞고 기구 타면서 노는 걸 진짜 좋아합니다.<br>
+            몸 움직이는 것도 좋아해서 평소에 헬스와 러닝도 꾸준히 하며, 땀 흘려 노력한 끝에 하프마라톤(21.0975km)까지 완주했습니다.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="hobbies.html" class="px-5 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-black rounded-xl transition-all shadow-md shadow-blue-500/10 hover:scale-102">
+              최애 놀이 종류 보기
+            </a>
+            <a href="quiz.html" class="px-5 py-3 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm">
+              세민잘알 성향 테스트
+            </a>
+          </div>
+        </div>
+
+        <!-- 우측 요약 상태 카드 -->
+        <div class="w-full md:w-72 bg-gradient-to-b from-slate-50 to-blue-50/40 rounded-2xl p-6 border border-slate-200 shadow-md relative shrink-0">
+          <div class="flex flex-col items-center text-center space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-blue-500/20">
+              <span class="text-3xl text-white">🧩</span>
+            </div>
+            
+            <div>
+              <h3 class="text-lg font-black text-slate-800">류세민</h3>
+              <p class="text-[10px] text-blue-600 font-extrabold tracking-widest mt-0.5 uppercase">Active Challenger</p>
+            </div>
+
+            <div class="w-full grid grid-cols-2 gap-2 text-left py-2.5 border-t border-b border-slate-200/80 my-1">
+              <div>
+                <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">출생</p>
+                <p class="text-xs font-black text-slate-700 mt-0.5">00년생</p>
+              </div>
+              <div>
+                <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">학과</p>
+                <p class="text-xs font-black text-slate-700 mt-0.5">컴퓨터공학과</p>
+              </div>
+            </div>
+
+            <div class="w-full space-y-1.5 pt-1 text-left">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-slate-500">도파민 지수</span>
+                <span class="text-blue-600 font-black"><span id="main-xp">0</span>%</span>
+              </div>
+              <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden p-[1px] border border-slate-300">
+                <div id="main-xp-bar" class="dopamine-gradient h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 w-full pt-1">
+              <div class="bg-white p-2.5 rounded-xl text-center border border-slate-200 shadow-sm">
+                <p class="text-[9px] text-slate-400 font-bold uppercase">모은 배지</p>
+                <p class="text-base font-black text-blue-600"><span id="badge-count-display">0</span> / 3</p>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl text-center border border-slate-200 shadow-sm">
+                <p class="text-[9px] text-slate-400 font-bold uppercase">나의 상태</p>
+                <p id="level-rank" class="text-xs font-black text-indigo-600">준비 완료</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3대 코어 요약 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card p-6 rounded-2xl border-t-4 border-t-blue-500 bg-white hover:bg-slate-50/50">
+          <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-2xl">💪</div>
+          <h3 class="text-base font-black text-slate-850 mt-3 mb-1.5">헬스 & 러닝</h3>
+          <p class="text-xs text-slate-600 font-medium leading-relaxed">
+            평소 성실하게 헬스와 러닝으로 지치지 않는 몸을 만듭니다. 체력을 튼튼히 가꾸어 어쩌다 시도한 하프마라톤도 깔끔하게 완주했습니다.
+          </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl border-t-4 border-t-indigo-500 bg-white hover:bg-slate-50/50">
+          <div class="w-10 h-10 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center text-2xl">🧩</div>
+          <h3 class="text-base font-black text-slate-850 mt-3 mb-1.5">두뇌 회전과 협동</h3>
+          <p class="text-xs text-slate-600 font-medium leading-relaxed">
+            보드게임이나 방탈출처럼 친구들과 머리를 짜매며 퍼즐을 해결하고 시간 내에 완벽하게 탈출 성공할 때의 쾌감을 즐깁니다.
+          </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyan-500 bg-white hover:bg-slate-50/50">
+          <div class="w-10 h-10 rounded-lg bg-cyan-50 border border-cyan-100 flex items-center justify-center text-2xl">🎢</div>
+          <h3 class="text-base font-black text-slate-850 mt-3 mb-1.5">역동적인 액티비티</h3>
+          <p class="text-xs text-slate-600 font-medium leading-relaxed">
+            가평 빠지, 대형 수영장, 놀이공원 어트랙션 탑승처럼 몸을 사리지 않고 물을 맞으며 온몸으로 아드레날린을 채워줍니다.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- 푸터 -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-slate-600 text-xs">류세민의 아카이브</span>
+        <span class="text-slate-300">|</span>
+        <span class="text-[10px] text-slate-400 font-medium">&copy; 2026 Ryu Se-min. All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      progress: 0,
+      unlockedBadges: [],
+      visitedHobbies: { fitness: false, indoor: false, activity: false },
+      hasQuizDone: false
+    };
+
+    function loadState() {
+      const saved = localStorage.getItem('semin_archive_state_v2');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        Object.assign(state, parsed);
+      }
+      updateUI();
+    }
+
+    function saveState() {
+      localStorage.setItem('semin_archive_state_v2', JSON.stringify(state));
+      updateUI();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `glass-card p-4 rounded-xl border border-blue-200 pointer-events-auto flex items-center gap-3 transform translate-y-3 opacity-0 transition-all duration-300 bg-white/95 shadow-lg w-full`;
+      toast.innerHTML = `
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 to-indigo-500 flex items-center justify-center shrink-0 text-white font-bold text-sm">⚡</div>
+        <div class="text-[11px] sm:text-xs font-extrabold text-slate-800">${message}</div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.remove('translate-y-3', 'opacity-0'), 50);
+      setTimeout(() => {
+        toast.classList.add('translate-y-[-10px]', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    function addProgress(amount) {
+      state.progress = Math.min(100, state.progress + amount);
+      saveState();
+      showToast(`도파민 게이지가 늘어났습니다! (+${amount}%)`);
+    }
+
+    function unlockBadge(badgeId) {
+      if (state.unlockedBadges.includes(badgeId)) return;
+      state.unlockedBadges.push(badgeId);
+      
+      let prgAdd = 30;
+      if (badgeId === 'quiz-conq') prgAdd = 40;
+      
+      addProgress(prgAdd);
+      saveState();
+      showToast(`🏆 배지 수집 완료!`);
+    }
+
+    function updateUI() {
+      document.getElementById('quick-xp').innerText = state.progress;
+      document.getElementById('quick-xp-bar').style.width = `${state.progress}%`;
+      document.getElementById('main-xp').innerText = state.progress;
+      document.getElementById('main-xp-bar').style.width = `${state.progress}%`;
+      document.getElementById('badge-count-display').innerText = state.unlockedBadges.length;
+      document.getElementById('badge-count-tag').innerText = state.unlockedBadges.length;
+      document.getElementById('mobile-badge-count').innerText = state.unlockedBadges.length;
+
+      let rankText = '준비 완료';
+      if (state.progress >= 100) rankText = '도파민 정복';
+      else if (state.progress >= 60) rankText = '적극적인 탐험';
+      else if (state.progress >= 30) rankText = '첫 탐색자';
+      document.getElementById('level-rank').innerText = rankText;
+    }
+
+    window.onload = function() {
+      loadState();
+      unlockBadge('first'); // 홈 페이지 방문시 첫 번째 배지 획득
+    };
+  </script>
 </body>
 </html>

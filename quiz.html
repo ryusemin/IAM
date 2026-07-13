@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <title>류세민 아카이브 - 세민잘알 퀴즈</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, :root { color-scheme: only light !important; }
+    body {
+      font-family: 'Noto Sans KR', 'Poppins', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 30px -10px rgba(148, 163, 184, 0.2), 0 1px 3px rgba(148, 163, 184, 0.05);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: #3b82f6;
+      box-shadow: 0 20px 35px -10px rgba(59, 130, 246, 0.15), 0 1px 5px rgba(59, 130, 246, 0.05);
+    }
+    .aurora-sphere {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: -1;
+      opacity: 0.4;
+      pointer-events: none;
+      animation: float 14s infinite ease-in-out alternate;
+    }
+    @keyframes float {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.15); }
+    }
+    .dopamine-gradient {
+      background: linear-gradient(90deg, #2563eb 0%, #3b82f6 50%, #06b6d4 100%);
+      background-size: 200% 100%;
+      animation: gradient-shift 4s linear infinite;
+    }
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden min-h-screen flex flex-col justify-between relative">
+
+  <div class="aurora-sphere w-[500px] h-[500px] bg-sky-200/80 top-[5%] left-[-15%]" style="animation-delay: 0s;"></div>
+  <div class="aurora-sphere w-[450px] h-[450px] bg-indigo-200/60 top-[40%] right-[-10%]" style="animation-delay: 3s;"></div>
+
+  <!-- 1. 네비게이션 바 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-300 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <a href="index.html" class="flex items-center gap-2.5 cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 flex items-center justify-center shadow-md shadow-blue-500/10 hover:scale-105 transition-transform">
+            <span class="text-white text-lg font-bold">⚡</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-black text-base tracking-tight text-slate-800 leading-none">류세민의 공간</span>
+            <span class="text-[9px] text-blue-600 font-extrabold tracking-widest mt-0.5">RYU SE-MIN ARCHIVE</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex space-x-1">
+          <a href="index.html" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all">소개</a>
+          <a href="hobbies.html" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all">취미 & 활동</a>
+          <a href="quiz.html" class="px-4 py-2 rounded-xl text-sm font-bold text-blue-600 bg-blue-50/80 border border-blue-100 transition-all">세민잘알 퀴즈</a>
+          <a href="achievements.html" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all flex items-center gap-1.5">
+            수집 배지
+            <span id="badge-count-tag" class="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full font-black">0</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <div class="bg-slate-50 px-3.5 py-1.5 rounded-xl flex items-center gap-2.5 text-xs border border-slate-200 shadow-inner">
+            <span class="text-slate-600 font-extrabold">도파민 게이지</span>
+            <div class="w-16 sm:w-24 bg-slate-200 h-2.5 rounded-full overflow-hidden p-[1px] border border-slate-300/40">
+              <div id="quick-xp-bar" class="dopamine-gradient h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span class="text-slate-800 font-black"><span id="quick-xp">0</span>%</span>
+          </div>
+          
+          <button onclick="toggleMobileMenu()" class="md:hidden text-slate-600 hover:text-slate-900 p-1">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 모바일 메뉴 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-md">
+      <a href="index.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50">소개</a>
+      <a href="hobbies.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50">취미 & 활동</a>
+      <a href="quiz.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-blue-600 bg-blue-50">세민잘알 퀴즈</a>
+      <a href="achievements.html" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50 flex items-center justify-between">
+        <span>수집 배지</span>
+        <span id="mobile-badge-count" class="bg-blue-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full z-10">
+    <section class="space-y-6">
+      
+      <div class="text-center max-w-lg mx-auto space-y-2">
+        <h2 class="text-2xl font-black text-slate-850">류세민의 취향 맞추기 퀴즈</h2>
+        <p class="text-xs text-slate-500 font-bold bg-blue-50 inline-block px-3 py-1 rounded-full border border-blue-100">세민이에 대해 얼마나 알고 계시나요? 3문제를 모두 맞춰보세요!</p>
+      </div>
+
+      <div class="max-w-xl mx-auto glass-card rounded-2xl p-6 sm:p-8 border border-slate-300 shadow-md bg-white relative overflow-hidden">
+        <!-- 퀴즈 인트로 -->
+        <div id="quiz-intro" class="space-y-4 text-center py-6">
+          <div class="text-5xl animate-bounce">⚡</div>
+          <h3 class="text-xl font-black text-slate-800">세민이 취향 평가 모의고사</h3>
+          <p class="text-xs text-slate-500 font-semibold leading-relaxed max-w-sm mx-auto">
+            경치 구경이나 정적인 감성은 사양한다!<br>
+            몸과 머리로 뛰어노는 세민이의 정답을 찾아보세요.
+          </p>
+          <button onclick="startQuiz()" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-black rounded-xl transition-all shadow-md">
+            모의고사 시작하기
+          </button>
+        </div>
+
+        <!-- 퀴즈 플레이 -->
+        <div id="quiz-play" class="hidden space-y-6">
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs text-slate-500 font-black">
+              <span>질문 <span id="current-q-num">1</span> / 3</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden border border-slate-200">
+              <div id="quiz-progress-bar" class="dopamine-gradient h-full transition-all duration-300" style="width: 33%"></div>
+            </div>
+          </div>
+
+          <h3 id="quiz-question" class="text-sm sm:text-base font-black text-slate-850 min-h-[40px] leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-200"></h3>
+
+          <div class="grid grid-cols-1 gap-3" id="quiz-options"></div>
+
+          <!-- 피드백 박스 -->
+          <div id="quiz-feedback-box" class="hidden p-4 rounded-lg text-xs font-semibold leading-relaxed transition-all border"></div>
+
+          <div class="flex justify-end">
+            <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-5 py-2.5 bg-slate-850 hover:bg-slate-900 text-white text-xs font-bold rounded-lg transition-all shadow-sm">다음 문제 &rarr;</button>
+          </div>
+        </div>
+
+        <!-- 결과 화면 -->
+        <div id="quiz-result" class="hidden space-y-5 text-center py-4">
+          <div class="inline-block p-4 bg-blue-50 rounded-full border border-blue-200 text-4xl mb-1" id="result-emoji">🎮</div>
+          <h3 class="text-xl font-black text-slate-850" id="result-title">결과</h3>
+          <p class="text-slate-600 text-xs sm:text-sm max-w-sm mx-auto leading-relaxed font-medium" id="result-desc"></p>
+
+          <div id="quiz-reward-box" class="p-3 bg-blue-50 rounded-lg border border-blue-200 max-w-xs mx-auto text-xs hidden">
+            <span class="text-blue-700 font-extrabold">⚡ 도파민 게이지 40% 충전 완료!</span>
+            <p class="text-slate-500 text-[10px] mt-0.5">'성향 파악' 배지가 정상적으로 활성화되었습니다.</p>
+          </div>
+
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="restartQuiz()" class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-600 font-bold text-xs rounded-lg border border-slate-200 transition-all shadow-sm">다시 도전하기</button>
+            <a href="hobbies.html" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg transition-all shadow-sm">무슨 놀이? 다시 보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- 푸터 -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-slate-600 text-xs">류세민의 아카이브</span>
+        <span class="text-slate-300">|</span>
+        <span class="text-[10px] text-slate-400 font-medium">&copy; 2026 Ryu Se-min. All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      progress: 0,
+      unlockedBadges: [],
+      hasQuizDone: false
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: 'Q1. 류세민이가 친구들과 주말에 놀러 갈 때, 가장 지루해하고 가기 싫어할 장소는 어디일까요?',
+        options: [
+          { text: '조용하고 한적하게 마음을 비우는 숲속 풍경/경치 감상 캠핑', isCorrect: true, explanation: '정답입니다! 세민이는 가만히 감상에 젖어 경치를 즐기는 정적인 코스는 영 취향이 아닙니다.' },
+          { text: '시원한 물을 가득 맞으며 도파민 터지는 가평 빠지 투어', isCorrect: false, explanation: '오답입니다! 가평 빠지나 물놀이는 세민이가 온몸을 던져 즐기는 최애 아웃도어 코스입니다.' },
+          { text: '친구들과 머리를 맞대고 퍼즐을 푸는 짜릿한 실내 방탈출 카페', isCorrect: false, explanation: '오답입니다! 방탈출은 세민이가 친구들과 협동하며 퀴즈를 풀기 위해 즐겨 찾는 실내 게임입니다.' }
+        ]
+      },
+      {
+        question: 'Q2. 류세민이가 지치지 않는 튼튼한 피지컬을 증명하기 위해 실제로 끝까지 달성해 낸 기록은?',
+        options: [
+          { text: '러닝머신 5분 가볍게 걷고 30분 동안 사우나 버티기', isCorrect: false, explanation: '오답입니다! 세민이는 땀을 끝까지 쏟아내는 실전파입니다.' },
+          { text: '지치지 않는 끈기와 체력으로 무사히 달성한 하프마라톤(21.0975km) 완주', isCorrect: true, explanation: '정답입니다! 평소 헬스와 꾸준한 야외 러닝을 통해 단단히 기초 체력을 다지고 하프마라톤 완주에 성공했습니다.' },
+          { text: '가장 아끼는 수제 보드게임 한 판도 질리지 않고 끝까지 플레이', isCorrect: false, explanation: '오답입니다! 체력을 채우고 몸을 건강하게 만드는 러닝 목표의 한계 완주는 하프마라톤입니다.' }
+        ]
+      },
+      {
+        question: 'Q3. 류세민이 친구들과 좁은 방 안에서 단서들을 수집하며 가장 큰 쾌감과 몰입을 느끼는 실내 여가는?',
+        options: [
+          { text: '친구들과 협동하며 시간 내에 난제를 해결해내는 실내 보드게임 & 방탈출', isCorrect: true, explanation: '정답입니다! 룰에 의한 심리전이나 방을 탈출하는 순간의 깔끔한 퍼즐 성취감을 아주 선호합니다.' },
+          { text: '조용한 서점에서 서로가 선정한 인문학 책과 에세이 구절 토론회', isCorrect: false, explanation: '오답입니다! 세민이에게 이런 차분하고 낭만 가득한 정적 텍스트 토론은 거리가 다소 멉니다.' },
+          { text: '향긋한 허브 차를 마시며 하루 동안 클래식 조용한 음악 명상', isCorrect: false, explanation: '오답입니다! 명상과 다도보다는 머리를 쓰고 소리 치며 소통하는 놀이를 좋아합니다.' }
+        ]
+      }
+    ];
+
+    let quizCurrentIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function loadState() {
+      const saved = localStorage.getItem('semin_archive_state_v2');
+      if (saved) {
+        Object.assign(state, JSON.parse(saved));
+      }
+      updateUI();
+    }
+
+    function saveState() {
+      localStorage.setItem('semin_archive_state_v2', JSON.stringify(state));
+      updateUI();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `glass-card p-4 rounded-xl border border-blue-200 pointer-events-auto flex items-center gap-3 transform translate-y-3 opacity-0 transition-all duration-300 bg-white/95 shadow-lg w-full`;
+      toast.innerHTML = `
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 to-indigo-500 flex items-center justify-center shrink-0 text-white font-bold text-sm">⚡</div>
+        <div class="text-[11px] sm:text-xs font-extrabold text-slate-800">${message}</div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.remove('translate-y-3', 'opacity-0'), 50);
+      setTimeout(() => {
+        toast.classList.add('translate-y-[-10px]', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    function startQuiz() {
+      quizCurrentIdx = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      document.getElementById('quiz-intro').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-play').classList.remove('hidden');
+      showQuestion();
+    }
+
+    function showQuestion() {
+      quizAnswered = false;
+      const q = QUIZ_QUESTIONS[quizCurrentIdx];
+      document.getElementById('current-q-num').innerText = quizCurrentIdx + 1;
+      const progressPercent = Math.round(((quizCurrentIdx + 1) / QUIZ_QUESTIONS.length) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+      document.getElementById('quiz-question').innerText = q.question;
+      
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "quiz-opt-btn w-full text-left p-3.5 bg-white border border-slate-200 hover:border-blue-400 hover:bg-blue-50/20 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-98 flex items-center justify-between group shadow-sm";
+        btn.innerHTML = `
+          <span class="text-slate-700">${opt.text}</span>
+          <span class="text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity">&rarr;</span>
+        `;
+        btn.onclick = () => selectOption(idx, btn);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIdx, btnElement) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = QUIZ_QUESTIONS[quizCurrentIdx];
+      const selectedOpt = q.options[selectedIdx];
+      const buttons = document.querySelectorAll('.quiz-opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.add('opacity-50');
+        if (q.options[idx].isCorrect) {
+          btn.classList.remove('border-slate-200', 'opacity-50');
+          btn.classList.add('border-emerald-500', 'bg-emerald-50/80', 'text-emerald-800', 'font-black');
+        }
+      });
+
+      const feedbackBox = document.getElementById('quiz-feedback-box');
+      feedbackBox.className = "p-4 rounded-xl text-xs font-semibold leading-relaxed border transition-all mt-3";
+
+      if (selectedOpt.isCorrect) {
+        quizScore++;
+        btnElement.classList.remove('opacity-50');
+        btnElement.classList.add('border-emerald-500', 'bg-emerald-50/80', 'text-emerald-800');
+        feedbackBox.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+        feedbackBox.innerHTML = `🎯 <strong>정답입니다! 세민이를 아주 제대로 파악하셨군요!</strong><br><p class="mt-1 text-slate-600 font-bold">${selectedOpt.explanation}</p>`;
+      } else {
+        btnElement.classList.remove('opacity-50');
+        btnElement.classList.add('border-rose-400', 'bg-rose-50/80', 'text-rose-700');
+        feedbackBox.classList.add('bg-rose-50', 'text-rose-700', 'border-rose-200');
+        feedbackBox.innerHTML = `❌ <strong>아쉽습니다! 오답입니다.</strong><br><p class="mt-1 text-slate-600 font-bold">${selectedOpt.explanation}</p>`;
+      }
+
+      feedbackBox.classList.remove('hidden');
+      document.getElementById('quiz-next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      quizCurrentIdx++;
+      if (quizCurrentIdx < QUIZ_QUESTIONS.length) {
+        showQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quiz-play').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+
+      const resultTitle = document.getElementById('result-title');
+      const resultEmoji = document.getElementById('result-emoji');
+      const resultDesc = document.getElementById('result-desc');
+      const rewardBox = document.getElementById('quiz-reward-box');
+
+      if (quizScore === 3) {
+        resultEmoji.innerText = '⚡';
+        resultTitle.innerText = `세민잘알 지수: 100% 소울메이트! (3/3 만점)`;
+        resultDesc.innerText = '엄청나시네요! 경치 구경은 싫어하고 헬스, 러닝 마라톤 완주, 실내외에서 확실하게 몸 움직이며 노는 세민이의 도파민 성향을 완벽하게 이해하고 계십니다. 바로 세민이와 함께 놀러 갈 짝꿍으로 임명합니다!';
+        rewardBox.classList.remove('hidden');
+
+        if (!state.hasQuizDone) {
+          state.hasQuizDone = true;
+          unlockBadge('quiz-conq');
+        }
+      } else {
+        resultEmoji.innerText = '🏃‍♂️';
+        resultTitle.innerText = `세민잘알 지수: 아쉬운 도파민 탐색자 (${quizScore}/3 정답)`;
+        resultDesc.innerText = `세민이의 취향을 어렴풋이 맞췄지만 아직 아쉽습니다! 세민이가 하프마라톤을 완주했고, 자연 감상보다는 방탈출이나 빠지처럼 확실하게 온몸으로 움직이는 걸 좋아한다는 점을 다시 상기해 보세요!`;
+        rewardBox.classList.add('hidden');
+      }
+    }
+
+    function restartQuiz() {
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-intro').classList.remove('hidden');
+    }
+
+    function unlockBadge(badgeId) {
+      if (state.unlockedBadges.includes(badgeId)) return;
+      state.unlockedBadges.push(badgeId);
+      
+      let prgAdd = 40; // 퀴즈 만점 보상
+      state.progress = Math.min(100, state.progress + prgAdd);
+      saveState();
+      showToast(`🏆 배지 수집 완료!`);
+    }
+
+    function updateUI() {
+      document.getElementById('quick-xp').innerText = state.progress;
+      document.getElementById('quick-xp-bar').style.width = `${state.progress}%`;
+      document.getElementById('badge-count-tag').innerText = state.unlockedBadges.length;
+      document.getElementById('mobile-badge-count').innerText = state.unlockedBadges.length;
+    }
+
+    window.onload = function() {
+      loadState();
+    };
+  </script>
+</body>
+</html>
